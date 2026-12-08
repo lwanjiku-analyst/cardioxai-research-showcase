@@ -1,7 +1,5 @@
-import { CalendarDays, MapPin, Presentation, Users } from 'lucide-react'
+import { CalendarDays, MapPin, Presentation } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
-
-const team = ['Lilian Wanjiku', 'Chiew Ping Tan', 'Celine Babu', 'Ho-Chang Chae']
 
 const frameworks = [
   { code: 'HBM', name: 'Health Belief Model', focus: 'Preventive care and perceived susceptibility' },
@@ -40,7 +38,7 @@ export function Research() {
     <section id="research" aria-labelledby="research-heading" className="relative overflow-hidden bg-navy py-24 text-navy-foreground">
       <div className="grid-pattern absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-16 px-6">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="max-w-3xl">
           <Reveal className="flex flex-col gap-6">
             <p className="text-sm font-semibold tracking-widest text-teal-soft uppercase">Research & Conference</p>
             <h2 id="research-heading" className="text-3xl font-semibold text-balance sm:text-4xl">
@@ -66,21 +64,6 @@ export function Research() {
                 California
               </li>
             </ul>
-          </Reveal>
-          <Reveal delay={150}>
-            <div className="flex flex-col gap-5 rounded-2xl border border-navy-foreground/10 bg-navy-foreground/[0.04] p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold">
-                <Users className="size-4 text-teal-soft" aria-hidden="true" />
-                Research team · University of Central Oklahoma
-              </div>
-              <ul className="flex flex-col divide-y divide-navy-foreground/10">
-                {team.map((member) => (
-                  <li key={member} className="py-3 text-navy-foreground/90">
-                    {member}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </Reveal>
         </div>
 
