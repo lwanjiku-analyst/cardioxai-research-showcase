@@ -14,6 +14,7 @@ type Project = {
   tools: string[]
   details: string[]
   metrics?: { label: string; value: string; note: string }[]
+  findings?: { caption: string; columns: string[]; rows: string[][] }
 }
 
 const projects: Project[] = [
@@ -61,20 +62,43 @@ const projects: Project[] = [
       'A long-only, five-factor technical trading model tested on daily price and volume data for S&P 500 constituents from 2013 to 2024.',
     tools: ['Financial Modeling', 'Backtesting', 'Risk Metrics'],
     metrics: [
-      { label: 'Stocks modeled', value: '490', note: 'S&P 500 companies, 2013 to 2024' },
-      { label: 'Trading signals', value: '5', note: 'Technical indicators combined into one score' },
-      { label: 'Test periods', value: '4', note: 'Separate time windows to check consistency' },
       {
-        label: 'Hit rate in testing',
+        label: 'Hit rate (unseen data)',
         value: '50.5–51.8%',
-        note: 'Correct calls on unseen data, close to a coin flip',
+        note: 'Correct slightly more often than chance, stable across all 4 test periods',
+      },
+      {
+        label: 'Median annual return',
+        value: '+0.07% to −0.10%',
+        note: 'Slightly positive in 2015–2018, slightly negative through 2018–2020',
+      },
+      {
+        label: 'Max drawdown',
+        value: '−2.8% to −3.0%',
+        note: 'Losses stayed small because only high-conviction signals were traded',
+      },
+      {
+        label: 'Sharpe ratio',
+        value: '−0.89 to −1.09',
+        note: 'Returns did not compensate for risk versus a 2% risk-free rate',
       },
     ],
+    findings: {
+      caption: 'Median out-of-sample results across 490 S&P 500 stocks, by test window',
+      columns: ['Holdout', 'Return', 'Sharpe', 'Max DD', 'Hit rate'],
+      rows: [
+        ['2015–2017', '+0.07%', '−0.888', '−2.8%', '50.7%'],
+        ['2016–2018', '+0.06%', '−0.914', '−2.8%', '51.8%'],
+        ['2017–2019', '−0.08%', '−1.017', '−3.0%', '50.5%'],
+        ['2018–2020', '−0.10%', '−1.087', '−3.0%', '51.1%'],
+      ],
+    },
     details: [
-      'Combined MACD, RSI, 52-week breakout, volume surge, and 3-month momentum votes into a composite score; BUY at +3 or higher, SELL at −3 or lower.',
-      'Tested across four rolling windows (2-year estimation, 3-year holdout) with fixed parameters and no lookahead bias, benchmarked against SPY.',
-      'Evaluated annualized return, Sharpe, Treynor, max drawdown, Ulcer index, and hit rate. Median returns were near zero (+0.07% to −0.10%) with drawdowns held to about −3%.',
-      'Found the composite was largely momentum-driven, and documented limitations such as survivorship bias from using current S&P 500 constituents.',
+      'Results weakened as markets got rougher: the later windows include the late-2018 correction and the early-2020 COVID shock, which are hard conditions for trend-following.',
+      'The 3-month momentum factor voted on most days (BUY about 63%, SELL about 35%), while the other four factors each voted on fewer than 8% of days, so the score was mostly momentum-driven.',
+      'Method: MACD, RSI, 52-week breakout, volume surge, and 3-month momentum each vote +1, −1, or 0. BUY at a combined +3 or higher, SELL at −3 or lower, long-only, 5-day holding period.',
+      'Tested on four rolling windows (2-year estimation, 3-year holdout) with fixed parameters, no lookahead bias, and SPY as the benchmark.',
+      'Limitation: using current S&P 500 members introduces survivorship bias, which likely overstates signal quality.',
     ],
   },
 ]
@@ -93,7 +117,7 @@ export function Projects() {
             description="Select a project to see more about the approach and outcomes."
           />
         </Reveal>
-        <div className="grid items-start gap-6 lg:grid-cols-3">
+        <div className="grid items-start gap-6 lg:grid-cols-2">
           {projects.map((project, i) => {
             const isOpen = openId === project.id
             return (
@@ -130,6 +154,41 @@ export function Projects() {
                           </div>
                         ))}
                       </dl>
+                    )}
+                    {project.findings && (
+                      <div className="overflow-x-auto rounded-lg border">
+                        <table className="w-full text-left text-sm">
+                          <caption className="border-b px-4 py-3 text-left text-xs font-semibold text-muted-foreground">
+                            {project.findings.caption}
+                          </caption>
+                          <thead className="bg-secondary">
+                            <tr>
+                              {project.findings.columns.map((col) => (
+                                <th key={col} scope="col" className="px-4 py-2 text-xs font-semibold whitespace-nowrap">
+                                  {col}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {project.findings.rows.map((row) => (
+                              <tr key={row[0]} className="border-t">
+                                {row.map((cell, ci) =>
+                                  ci === 0 ? (
+                                    <th key={ci} scope="row" className="px-4 py-2 font-medium whitespace-nowrap">
+                                      {cell}
+                                    </th>
+                                  ) : (
+                                    <td key={ci} className="px-4 py-2 font-mono text-xs whitespace-nowrap text-muted-foreground">
+                                      {cell}
+                                    </td>
+                                  ),
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     )}
                     <button
                       type="button"
