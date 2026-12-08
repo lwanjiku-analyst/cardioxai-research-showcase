@@ -13,7 +13,11 @@ type Project = {
   summary: string
   tools: string[]
   details: string[]
-  metrics?: { label: string; value: string }[]
+  metrics?: {
+    label: string
+    value: string
+    description?: string
+  }[]
 }
 
 const projects: Project[] = [
@@ -22,19 +26,42 @@ const projects: Project[] = [
     title: 'CardioXAI',
     tagline: 'Explainable AI for cardiovascular analytics',
     summary:
-      'Behavioral theory-guided machine learning to classify previously reported heart attack status using the CDC 2022 BRFSS survey.',
+      'Behavioral theory-guided machine learning to identify patterns associated with previously reported heart attacks using nationwide CDC health survey data.',
     tools: ['SAS Viya', 'Machine Learning', 'Explainable AI'],
     metrics: [
-      { label: 'Records analyzed', value: '444,975' },
-      { label: 'Champion AUC', value: '0.8391' },
-      { label: 'Recall', value: '81.53%' },
-      { label: 'Top-decile lift', value: '4.43×' },
+      {
+        label: 'Survey records analyzed',
+        value: '444,975',
+        description: 'CDC 2022 nationwide health survey',
+      },
+      {
+        label: 'Model ranking ability',
+        value: '84%',
+        description:
+          'Correctly ranks a historical case above a non-case about 84% of the time',
+      },
+      {
+        label: 'Reported cases identified',
+        value: '81.53%',
+        description:
+          'Identified approximately 8 in 10 historical heart attack cases in validation',
+      },
+      {
+        label: 'Cases captured in top 30%',
+        value: '79.95%',
+        description:
+          'Nearly 80% of reported cases concentrated in 30% of the scored validation population',
+      },
     ],
     details: [
-      'Integrated four behavioral frameworks (Health Belief Model, Theory of Planned Behavior, Social Ecological Model, Allostatic Load Theory) to guide feature selection.',
-      'Compared five algorithms in SAS Viya Model Studio; Logistic Regression was selected as champion for its performance and interpretability.',
-      'The top 30% of the scored population contained 79.95% of respondents with previously reported heart attack history.',
-      'Retrospective, cross-sectional research. It does not predict future heart attacks or replace clinical diagnosis.',
+      'Analyzed 444,975 health survey records using data cleaning, feature engineering, statistical analysis and machine learning.',
+      'Integrated four behavioral frameworks: Health Belief Model, Theory of Planned Behavior, Social Ecological Model and Allostatic Load Theory.',
+      'Compared five machine learning algorithms in SAS Viya Model Studio and selected Logistic Regression for its performance and interpretability.',
+      'The selected model achieved an AUC of 0.8391 and identified 81.53% of previously reported heart attack cases in the validation sample.',
+      'The highest-scoring 10% of the validation population had 4.43 times the average rate of reported heart attack history.',
+      'The findings demonstrate how population-level analytics can inform public health planning and outreach prioritization.',
+      'Presented at the 2026 Decision Sciences Institute Annual Conference in California.',
+      'Retrospective, cross-sectional research. The model does not predict future heart attacks or replace clinical diagnosis.',
     ],
   },
   {
@@ -53,14 +80,42 @@ const projects: Project[] = [
   {
     id: 'trading',
     title: 'Quantitative Trading Analysis',
-    tagline: 'Financial data and strategy evaluation',
+    tagline: 'Financial modeling and strategy evaluation',
     summary:
-      'A quantitative look at market price data, evaluating how trading strategies behave in terms of return and risk.',
-    tools: ['Python', 'R', 'Excel'],
+      'Developed and evaluated a five-factor quantitative trading model using historical S&P 500 market data to assess strategy reliability, returns and financial risk.',
+    tools: ['Python', 'Yahoo Finance', 'Financial Modeling', 'Backtesting'],
+    metrics: [
+      {
+        label: 'Stocks analyzed',
+        value: '490',
+        description: 'S&P 500 companies',
+      },
+      {
+        label: 'Historical data',
+        value: '12 years',
+        description: '2013–2024',
+      },
+      {
+        label: 'Market indicators',
+        value: '5',
+        description: 'Price, volume and momentum signals',
+      },
+      {
+        label: 'Testing periods',
+        value: '4',
+        description: 'Rolling out-of-sample validation',
+      },
+    ],
     details: [
-      'Processed historical price data and computed return and risk measures.',
-      'Evaluated strategy behavior against a baseline over the period studied.',
-      'Visualized performance to make trade-offs between return and risk easy to compare.',
+      'Analyzed historical daily stock prices and trading volumes from Yahoo Finance across 490 S&P 500 constituents.',
+      'Evaluated five technical indicators: MACD, RSI, 52-week breakout, volume surge and three-month momentum.',
+      'Conducted four rolling validation windows, each with a two-year estimation period and a three-year holdout period.',
+      'Evaluated seven performance measures, including annualized return, Sharpe ratio, Treynor ratio, maximum drawdown, Ulcer index, signal hit rate and trade count.',
+      'Median signal hit rates ranged from 50.5% to 51.8%, showing limited directional forecasting ability.',
+      'Median annualized returns ranged from -0.10% to +0.07%, while maximum drawdowns ranged from 2.8% to 3.0%.',
+      'Negative Sharpe ratios across all four validation windows indicated insufficient returns relative to the risk taken.',
+      'Identified momentum dominance, survivorship bias and transaction cost exclusions as important model limitations.',
+      'Demonstrated the importance of rigorous backtesting, model validation and evidence-based financial analysis.',
     ],
   },
 ]
@@ -69,19 +124,25 @@ export function Projects() {
   const [openId, setOpenId] = useState<string | null>('cardioxai')
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="py-24">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="py-24"
+    >
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6">
         <Reveal>
           <SectionHeading
             id="projects-heading"
             eyebrow="Featured Projects"
             title="Selected work."
-            description="Select a project to see more about the approach and outcomes."
+            description="Explore the analytical methods, findings and practical implications of each project."
           />
         </Reveal>
+
         <div className="grid items-start gap-6 lg:grid-cols-3">
           {projects.map((project, i) => {
             const isOpen = openId === project.id
+
             return (
               <Reveal key={project.id} delay={i * 100}>
                 <article
@@ -90,52 +151,102 @@ export function Projects() {
                     isOpen && 'border-teal shadow-xl',
                   )}
                 >
-                  <div className="h-1.5 bg-navy transition-colors duration-300 group-hover:bg-teal" aria-hidden="true" />
+                  <div
+                    className="h-1.5 bg-navy transition-colors duration-300 group-hover:bg-teal"
+                    aria-hidden="true"
+                  />
+
                   <div className="flex flex-col gap-4 p-6">
-                    <p className="text-xs font-semibold tracking-widest text-teal uppercase">{project.tagline}</p>
-                    <h3 className="text-2xl font-semibold">{project.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
-                    <ul className="flex flex-wrap gap-2" aria-label="Tools used">
+                    <p className="text-xs font-semibold tracking-widest text-teal uppercase">
+                      {project.tagline}
+                    </p>
+
+                    <h3 className="text-2xl font-semibold">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {project.summary}
+                    </p>
+
+                    <ul
+                      className="flex flex-wrap gap-2"
+                      aria-label="Tools used"
+                    >
                       {project.tools.map((tool) => (
-                        <li key={tool} className="rounded-full bg-secondary px-3 py-1 text-xs font-medium">
+                        <li
+                          key={tool}
+                          className="rounded-full bg-secondary px-3 py-1 text-xs font-medium"
+                        >
                           {tool}
                         </li>
                       ))}
                     </ul>
+
                     {project.metrics && (
                       <dl className="grid grid-cols-2 gap-3">
                         {project.metrics.map((m) => (
-                          <div key={m.label} className="rounded-lg bg-navy p-3 text-navy-foreground">
-                            <dt className="text-xs text-navy-foreground/70">{m.label}</dt>
-                            <dd className="font-heading text-lg font-semibold text-teal-soft">{m.value}</dd>
+                          <div
+                            key={m.label}
+                            className="flex flex-col gap-2 rounded-xl bg-navy p-3 text-navy-foreground"
+                          >
+                            <dt className="text-xs font-medium leading-snug text-navy-foreground/75">
+                              {m.label}
+                            </dt>
+
+                            <dd className="font-heading text-xl font-semibold text-teal-soft">
+                              {m.value}
+                            </dd>
+
+                            {m.description && (
+                              <dd className="text-xs leading-relaxed text-navy-foreground/80">
+                                {m.description}
+                              </dd>
+                            )}
                           </div>
                         ))}
                       </dl>
                     )}
+
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={`${project.id}-details`}
-                      onClick={() => setOpenId(isOpen ? null : project.id)}
+                      onClick={() =>
+                        setOpenId(isOpen ? null : project.id)
+                      }
                       className="mt-2 flex items-center justify-between rounded-lg border px-4 py-3 text-sm font-semibold transition-colors hover:border-teal hover:text-teal"
                     >
                       {isOpen ? 'Hide details' : 'View details'}
+
                       <ChevronDown
-                        className={cn('size-4 transition-transform duration-300', isOpen && 'rotate-180')}
+                        className={cn(
+                          'size-4 transition-transform duration-300',
+                          isOpen && 'rotate-180',
+                        )}
                         aria-hidden="true"
                       />
                     </button>
+
                     <div
                       id={`${project.id}-details`}
                       className={cn(
                         'grid transition-all duration-500',
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+                        isOpen
+                          ? 'grid-rows-[1fr] opacity-100'
+                          : 'grid-rows-[0fr] opacity-0',
                       )}
                     >
                       <ul className="flex flex-col gap-3 overflow-hidden">
                         {project.details.map((d) => (
-                          <li key={d} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+                          <li
+                            key={d}
+                            className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+                          >
+                            <span
+                              className="mt-2 size-1.5 shrink-0 rounded-full bg-teal"
+                              aria-hidden="true"
+                            />
                             {d}
                           </li>
                         ))}
