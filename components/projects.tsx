@@ -53,14 +53,21 @@ const projects: Project[] = [
   {
     id: 'trading',
     title: 'Quantitative Trading Analysis',
-    tagline: 'Financial data and strategy evaluation',
+    tagline: 'Multi-factor model and out-of-sample testing',
     summary:
-      'A quantitative look at market price data, evaluating how trading strategies behave in terms of return and risk.',
-    tools: ['Python', 'R', 'Excel'],
+      'A long-only, five-factor technical trading model tested on daily price and volume data for S&P 500 constituents from 2013 to 2024.',
+    tools: ['Financial Modeling', 'Backtesting', 'Risk Metrics'],
+    metrics: [
+      { label: 'Stocks modeled', value: '490' },
+      { label: 'Technical factors', value: '5' },
+      { label: 'Rolling windows', value: '4' },
+      { label: 'Holdout hit rate', value: '50.5–51.8%' },
+    ],
     details: [
-      'Processed historical price data and computed return and risk measures.',
-      'Evaluated strategy behavior against a baseline over the period studied.',
-      'Visualized performance to make trade-offs between return and risk easy to compare.',
+      'Combined MACD, RSI, 52-week breakout, volume surge, and 3-month momentum votes into a composite score; BUY at +3 or higher, SELL at −3 or lower.',
+      'Tested across four rolling windows (2-year estimation, 3-year holdout) with fixed parameters and no lookahead bias, benchmarked against SPY.',
+      'Evaluated annualized return, Sharpe, Treynor, max drawdown, Ulcer index, and hit rate. Median returns were near zero (+0.07% to −0.10%) with drawdowns held to about −3%.',
+      'Found the composite was largely momentum-driven, and documented limitations such as survivorship bias from using current S&P 500 constituents.',
     ],
   },
 ]
