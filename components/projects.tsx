@@ -38,7 +38,7 @@ const projects: Project[] = [
         label: 'Model ranking ability',
         value: '84%',
         description:
-          'Correctly ranks a historical case above a non-case about 84% of the time',
+          'Ranks a person with reported heart attack history above a person without it about 84% of the time',
       },
       {
         label: 'Reported cases identified',
@@ -59,22 +59,9 @@ const projects: Project[] = [
       'Compared five machine learning algorithms in SAS Viya Model Studio and selected Logistic Regression for its performance and interpretability.',
       'The selected model achieved an AUC of 0.8391 and identified 81.53% of previously reported heart attack cases in the validation sample.',
       'The highest-scoring 10% of the validation population had 4.43 times the average rate of reported heart attack history.',
-      'The findings demonstrate how population-level analytics can inform public health planning and outreach prioritization.',
+      'Explored how population-level analytics could inform public health planning and outreach prioritization.',
       'Presented at the 2026 Decision Sciences Institute Annual Conference in California.',
       'Retrospective, cross-sectional research. The model does not predict future heart attacks or replace clinical diagnosis.',
-    ],
-  },
-  {
-    id: 'readmission',
-    title: 'Hospital Readmission Analytics',
-    tagline: 'Healthcare operations analysis',
-    summary:
-      'An analysis of hospital readmission patterns, exploring the patient and care characteristics associated with readmission.',
-    tools: ['Python', 'SQL', 'Power BI'],
-    details: [
-      'Cleaned and structured patient encounter data for analysis.',
-      'Explored factors associated with readmission and communicated findings visually.',
-      'Focused on insights that could support care-coordination and operational planning.',
     ],
   },
   {
@@ -83,7 +70,12 @@ const projects: Project[] = [
     tagline: 'Financial modeling and strategy evaluation',
     summary:
       'Developed and evaluated a five-factor quantitative trading model using historical S&P 500 market data to assess strategy reliability, returns and financial risk.',
-    tools: ['Python', 'Yahoo Finance', 'Financial Modeling', 'Backtesting'],
+    tools: [
+      'Python',
+      'Yahoo Finance',
+      'Financial Modeling',
+      'Backtesting',
+    ],
     metrics: [
       {
         label: 'Stocks analyzed',
@@ -93,7 +85,7 @@ const projects: Project[] = [
       {
         label: 'Historical data',
         value: '12 years',
-        description: '2013–2024',
+        description: '2013–2024 market data',
       },
       {
         label: 'Market indicators',
@@ -139,7 +131,7 @@ export function Projects() {
           />
         </Reveal>
 
-        <div className="grid items-start gap-6 lg:grid-cols-3">
+        <div className="grid items-start gap-8 md:grid-cols-2">
           {projects.map((project, i) => {
             const isOpen = openId === project.id
 
@@ -156,12 +148,12 @@ export function Projects() {
                     aria-hidden="true"
                   />
 
-                  <div className="flex flex-col gap-4 p-6">
+                  <div className="flex flex-col gap-5 p-6 sm:p-8">
                     <p className="text-xs font-semibold tracking-widest text-teal uppercase">
                       {project.tagline}
                     </p>
 
-                    <h3 className="text-2xl font-semibold">
+                    <h3 className="text-2xl font-semibold sm:text-3xl">
                       {project.title}
                     </h3>
 
@@ -188,13 +180,13 @@ export function Projects() {
                         {project.metrics.map((m) => (
                           <div
                             key={m.label}
-                            className="flex flex-col gap-2 rounded-xl bg-navy p-3 text-navy-foreground"
+                            className="flex flex-col gap-2 rounded-xl bg-navy p-4 text-navy-foreground"
                           >
                             <dt className="text-xs font-medium leading-snug text-navy-foreground/75">
                               {m.label}
                             </dt>
 
-                            <dd className="font-heading text-xl font-semibold text-teal-soft">
+                            <dd className="font-heading text-xl font-semibold text-teal-soft sm:text-2xl">
                               {m.value}
                             </dd>
 
