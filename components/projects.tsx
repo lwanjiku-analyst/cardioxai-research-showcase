@@ -13,7 +13,7 @@ type Project = {
   summary: string
   tools: string[]
   details: string[]
-  metrics?: { label: string; value: string }[]
+  metrics?: { label: string; value: string; note: string }[]
 }
 
 const projects: Project[] = [
@@ -25,10 +25,26 @@ const projects: Project[] = [
       'Behavioral theory-guided machine learning to classify previously reported heart attack status using the CDC 2022 BRFSS survey.',
     tools: ['SAS Viya', 'Machine Learning', 'Explainable AI'],
     metrics: [
-      { label: 'Records analyzed', value: '444,975' },
-      { label: 'Champion AUC', value: '0.8391' },
-      { label: 'Recall', value: '81.53%' },
-      { label: 'Top-decile lift', value: '4.43×' },
+      {
+        label: 'Survey responses',
+        value: '444,975',
+        note: 'U.S. adults in the CDC 2022 BRFSS health survey',
+      },
+      {
+        label: 'Ranking accuracy (AUC)',
+        value: '0.84',
+        note: 'Ranks a person with a reported heart attack above one without about 84% of the time',
+      },
+      {
+        label: 'Cases found (recall)',
+        value: '8 in 10',
+        note: 'Flagged 81.53% of people who had reported a heart attack',
+      },
+      {
+        label: 'Highest-risk 10%',
+        value: '4.4× rate',
+        note: 'This group had 4.43 times the average rate of reported heart attacks',
+      },
     ],
     details: [
       'Integrated four behavioral frameworks (Health Belief Model, Theory of Planned Behavior, Social Ecological Model, Allostatic Load Theory) to guide feature selection.',
@@ -58,10 +74,14 @@ const projects: Project[] = [
       'A long-only, five-factor technical trading model tested on daily price and volume data for S&P 500 constituents from 2013 to 2024.',
     tools: ['Financial Modeling', 'Backtesting', 'Risk Metrics'],
     metrics: [
-      { label: 'Stocks modeled', value: '490' },
-      { label: 'Technical factors', value: '5' },
-      { label: 'Rolling windows', value: '4' },
-      { label: 'Holdout hit rate', value: '50.5–51.8%' },
+      { label: 'Stocks modeled', value: '490', note: 'S&P 500 companies, 2013 to 2024' },
+      { label: 'Trading signals', value: '5', note: 'Technical indicators combined into one score' },
+      { label: 'Test periods', value: '4', note: 'Separate time windows to check consistency' },
+      {
+        label: 'Hit rate in testing',
+        value: '50.5–51.8%',
+        note: 'Correct calls on unseen data, close to a coin flip',
+      },
     ],
     details: [
       'Combined MACD, RSI, 52-week breakout, volume surge, and 3-month momentum votes into a composite score; BUY at +3 or higher, SELL at −3 or lower.',
@@ -112,9 +132,14 @@ export function Projects() {
                     {project.metrics && (
                       <dl className="grid grid-cols-2 gap-3">
                         {project.metrics.map((m) => (
-                          <div key={m.label} className="rounded-lg bg-navy p-3 text-navy-foreground">
+                          <div key={m.label} className="flex flex-col gap-1 rounded-lg bg-navy p-3 text-navy-foreground">
                             <dt className="text-xs text-navy-foreground/70">{m.label}</dt>
-                            <dd className="font-heading text-lg font-semibold text-teal-soft">{m.value}</dd>
+                            <dd className="flex flex-col gap-1">
+                              <span className="font-heading text-lg font-semibold text-teal-soft">{m.value}</span>
+                              <span className="text-xs leading-relaxed text-navy-foreground/80 text-pretty">
+                                {m.note}
+                              </span>
+                            </dd>
                           </div>
                         ))}
                       </dl>
