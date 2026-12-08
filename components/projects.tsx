@@ -54,19 +54,6 @@ const projects: Project[] = [
     ],
   },
   {
-    id: 'readmission',
-    title: 'Hospital Readmission Analytics',
-    tagline: 'Healthcare operations analysis',
-    summary:
-      'An analysis of hospital readmission patterns, exploring the patient and care characteristics associated with readmission.',
-    tools: ['Python', 'SQL', 'Power BI'],
-    details: [
-      'Cleaned and structured patient encounter data for analysis.',
-      'Explored factors associated with readmission and communicated findings visually.',
-      'Focused on insights that could support care-coordination and operational planning.',
-    ],
-  },
-  {
     id: 'trading',
     title: 'Quantitative Trading Analysis',
     tagline: 'Multi-factor model and out-of-sample testing',
